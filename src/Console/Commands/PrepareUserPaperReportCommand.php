@@ -77,7 +77,7 @@ class PrepareUserPaperReportCommand extends Command
                     'questions' => $userPaper->paper->questions->count(),
                     'answered' => $userPaper->questions->where('status', 'answered')->count(),
                     'correct' => $userPaper->questions->filter(fn($i) => $i->isCorrect)->count(),
-                    'incorrect' => $userPaper->questions->filter(fn($i) => !$i->isCorrect)->count(),
+                    'incorrect' => $userPaper->questions->filter(fn($i) => $i->isInCorrect)->count(),
                     'total_marks' => $total_marks,
                     'marks' => $marks,
                     'percentage' => $percentage,

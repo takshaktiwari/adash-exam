@@ -13,17 +13,23 @@ class UserQuestion extends Model
     use HasFactory;
     protected $guarded = [];
 
+    /**
+     * A question with no chosen option (e.g. only marked for later) is neither
+     * correct nor incorrect.
+     */
     protected function isCorrect(): Attribute
     {
         return Attribute::make(
-            get: fn() => $this->user_option_id == $this->correct_option_id
+            get: fn() => $this->user_option_id !== null
+                && $this->user_option_id == $this->correct_option_id
         );
     }
 
     protected function isInCorrect(): Attribute
     {
         return Attribute::make(
-            get: fn() => $this->user_option_id != $this->correct_option_id
+            get: fn() => $this->user_option_id !== null
+                && $this->user_option_id != $this->correct_option_id
         );
     }
 

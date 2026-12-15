@@ -79,7 +79,7 @@
                         </tr>
                         <tr>
                             <th>Incorrect</th>
-                            <td>{{ $userPaper->questions->filter(fn($i) => !$i->isCorrect)->count() }}</td>
+                            <td>{{ $userPaper->questions->filter(fn($i) => $i->isInCorrect)->count() }}</td>
                         </tr>
                     </table>
                 </div>
